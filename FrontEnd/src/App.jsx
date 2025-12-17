@@ -599,7 +599,7 @@ export default function App() {
 
             {/* Social Icons with white hover effect */}
             <div className="flex space-x-6 justify-start md:justify-end mb-10 border-t border-gray-800 pt-6">
-              <a href="#" aria-label="Instagram">
+              <a href="https://www.instagram.com/digitix_agency_official/reels" aria-label="Instagram">
                 <Instagram
                   size={24}
                   className="cursor-pointer text-gray-400 hover:text-white transition-colors"
