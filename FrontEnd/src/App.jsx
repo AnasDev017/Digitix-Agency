@@ -71,71 +71,55 @@ export default function App() {
   ];
 
   const allProjects = [
-    // Web Development (3 projects)
-    {
-      id: 1,
-      category: "Web Development",
-      title: "Luxury Retail Platform",
-      image:
-        "https://images.unsplash.com/photo-1549419356-d71d94c9f136?q=80&w=2000&auto=format&fit=crop",
-    },
-    {
-      id: 2,
-      category: "Web Development",
-      title: "FinTech Dashboard",
-      image:
-        "https://images.unsplash.com/photo-1522204523234-8729aa6e993f?q=80&w=2070&auto=format&fit=crop",
-    },
-    {
-      id: 3,
-      category: "Web Development",
-      title: "SaaS Marketing Site",
-      image:
-        "https://images.unsplash.com/photo-1511988617509-a57c8a288659?q=80&w=2071&auto=format&fit=crop",
-    },
     // Graphic Design (3 projects)
     {
       id: 4,
       category: "Graphic Design",
       title: "Brand Identity Redesign",
       image:
-        "https://res.cloudinary.com/djsz4wyji/image/upload/v1763652479/elcxbwnrsyys8zbrdg1l.png",
+        "https://res.cloudinary.com/djsz4wyji/image/upload/v1765972488/IMG_1778_izurbl.jpg",
     },
     {
       id: 5,
       category: "Graphic Design",
       title: "Print Ad Campaign",
       image:
-        "https://res.cloudinary.com/djsz4wyji/image/upload/v1759612752/cld-sample-5.jpg",
+        "https://res.cloudinary.com/djsz4wyji/image/upload/v1765972504/IMG_1777_a6hlh3.jpg",
     },
     {
       id: 6,
       category: "Graphic Design",
       title: "Packaging Concepts",
       image:
-        "https://images.unsplash.com/photo-1594931215748-e866e4a2e584?q=80&w=2070&auto=format&fit=crop",
+        "https://res.cloudinary.com/djsz4wyji/image/upload/v1765972496/IMG_1775_zcea1h.jpg",
     },
-    // Video Editing (3 projects)
+    // Video Editing (3 projects) - UPDATED WITH VIDEO URLS
     {
       id: 7,
       category: "Video Editing",
       title: "Corporate Story Reel",
+      video:
+        "https://res.cloudinary.com/djsz4wyji/video/upload/v1765973806/WhatsApp_Video_2025-12-17_at_5.10.43_PM_zcef30.mp4", // New Video URL
       image:
-        "https://images.unsplash.com/photo-1485846685360-fbcc08cfc14d?q=80&w=2070&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1485846685360-fbcc08cfc14d?q=80&w=2070&auto=format&fit=crop", // Fallback image/placeholder
     },
     {
       id: 8,
       category: "Video Editing",
       title: "Product Showcase Video",
+      video:
+        "https://res.cloudinary.com/djsz4wyji/video/upload/v1765973829/WhatsApp_Video_2025-12-17_at_5.14.09_PM_kfiwau.mp4", // New Video URL
       image:
-        "https://images.unsplash.com/photo-1517336714730-bc66046e729a?q=80&w=2070&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1517336714730-bc66046e729a?q=80&w=2070&auto=format&fit=crop", // Fallback image/placeholder
     },
     {
       id: 9,
       category: "Video Editing",
       title: "Social Media Series",
+      video:
+        "https://res.cloudinary.com/djsz4wyji/video/upload/v1765973645/WhatsApp_Video_2025-12-17_at_5.10.41_PM_b67uex.mp4", // New Video URL
       image:
-        "https://images.unsplash.com/photo-1521737711883-93721752b115?q=80&w=2070&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1521737711883-93721752b115?q=80&w=2070&auto=format&fit=crop", // Fallback image/placeholder
     },
   ];
 
@@ -167,9 +151,9 @@ export default function App() {
 
   const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
+    // Updated navItems to remove the "Web Dev" link
     const navItems = [
       { name: "Services", href: "#services" },
-      { name: "Web Dev", href: "#work-webdev" },
       { name: "Design", href: "#work-design" },
       { name: "Video", href: "#work-video" },
       { name: "Process", href: "#process" },
@@ -276,6 +260,56 @@ export default function App() {
     const featuredProject = filteredProjects[0];
     const otherProjects = filteredProjects.slice(1);
 
+    // Determines if the content is a video
+    const isVideoCategory = categoryTitle === "Video Editing";
+
+    // Component to render the media (Image or Video)
+    const MediaRenderer = ({ project, className, isFeatured = false }) => {
+      // Use project.video if it exists and it's a video category, otherwise use project.image
+      const mediaSource = isVideoCategory ? project.video : project.image;
+      
+      // If no media source is found, do not render this component
+      if (!mediaSource) return null; 
+
+      if (isVideoCategory && project.video) {
+        return (
+          <video
+            src={project.video}
+            alt={project.title}
+            // Use project.image as a poster if available, or a dynamic placeholder
+            poster={project.image || `https://placehold.co/${isFeatured ? '800x600' : '400x300'}/1f2937/ffffff?text=${encodeURIComponent(project.title.toUpperCase())}&font=inter`}
+            loop
+            muted
+            autoPlay // Autoplay for subtle background movement
+            playsInline
+            className={`${className} object-cover w-full h-full grayscale-[50%] group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105`}
+          >
+             <source src={project.video} type="video/mp4" />
+             Your browser does not support the video tag.
+          </video>
+        );
+      } else {
+        return (
+          <img
+            src={project.image}
+            alt={project.title}
+            className={`${className} object-cover w-full h-full grayscale-[50%] group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105`}
+            onError={(e) => {
+              e.target.onerror = null;
+              e.target.src = `https://placehold.co/${isFeatured ? '800x600' : '400x300'}/1f2937/ffffff?text=${encodeURIComponent(
+                project.title.toUpperCase()
+              )}&font=inter`;
+            }}
+          />
+        );
+      }
+    };
+
+    // Only render the section if there are projects in the category
+    if (filteredProjects.length === 0) {
+      return null;
+    }
+
     return (
       <section
         id={anchorId}
@@ -309,17 +343,9 @@ export default function App() {
                 viewport={{ once: true, amount: 0.3 }}
                 className="relative group overflow-hidden cursor-pointer rounded-xl shadow-2xl transition-all duration-300 md:col-span-2 aspect-[4/3] lg:aspect-[3/2]"
               >
-                <img
-                  src={featuredProject.image}
-                  alt={featuredProject.title}
-                  className="object-cover w-full h-full grayscale-[50%] group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105"
-                  onError={(e) => {
-                    e.target.onerror = null;
-                    e.target.src = `https://placehold.co/800x600/1f2937/ffffff?text=${encodeURIComponent(
-                      featuredProject.title.toUpperCase()
-                    )}&font=inter`;
-                  }}
-                />
+                {/* Use MediaRenderer */}
+                <MediaRenderer project={featuredProject} isFeatured={true} />
+
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-8">
                   <p className="text-sm tracking-widest uppercase text-gray-300 transition-transform duration-300 group-hover:-translate-y-1">
                     {featuredProject.category}
@@ -341,17 +367,9 @@ export default function App() {
                 viewport={{ once: true, amount: 0.3 }}
                 className="relative group overflow-hidden cursor-pointer rounded-xl shadow-2xl transition-all duration-300 aspect-[4/3]"
               >
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="object-cover w-full h-full grayscale-[30%] group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105"
-                  onError={(e) => {
-                    e.target.onerror = null;
-                    e.target.src = `https://placehold.co/400x300/1f2937/ffffff?text=${encodeURIComponent(
-                      project.title.toUpperCase()
-                    )}&font=inter`;
-                  }}
-                />
+                {/* Use MediaRenderer */}
+                <MediaRenderer project={project} isFeatured={false} />
+
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-6">
                   <p className="text-xs tracking-widest uppercase text-gray-300 transition-transform duration-300 group-hover:-translate-y-1">
                     {project.category}
@@ -618,12 +636,7 @@ export default function App() {
       <Hero />
       <Services />
       <Process />
-      {/* Separate Work Showcase Sections */}
-      <ProjectCategory
-        categoryTitle="Web Development"
-        anchorId="work-webdev"
-        icon={Monitor}
-      />
+      {/* Removed Web Development showcase section */}
       <ProjectCategory
         categoryTitle="Graphic Design"
         anchorId="work-design"
