@@ -588,14 +588,14 @@ export default function App() {
             </h3>
 
             <a
-              href="mailto:hello@digitix.com"
+              href="mailto:digitix.business@gmail.com"
               // CHANGE 2: Reduced mobile size from text-4xl to text-3xl, keeping sm:text-5xl for larger screens
               className="text-3xl sm:text-5xl font-extrabold hover:text-gray-400 transition-colors tracking-tighter block mt-4 mb-2"
             >
-              hello@digitix.com
+              digitix.business@gmail.com
             </a>
 
-            <p className="text-gray-400 text-lg mb-6">+1 (555) 123-4567</p>
+            <p className="text-gray-400 text-lg mb-6">+92 (313) 3510186</p>
 
             {/* Social Icons with white hover effect */}
             <div className="flex space-x-6 justify-start md:justify-end mb-10 border-t border-gray-800 pt-6">
